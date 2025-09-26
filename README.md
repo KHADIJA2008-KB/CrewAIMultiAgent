@@ -1,54 +1,84 @@
-# Multiagent Crew
+Multiagent Crew 🚀
 
-Welcome to the Multiagent Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+This is my Multiagent Crew project, built on top of CrewAI
+.
+I’m using it as a starting point for experimenting with multi-agent systems — letting different AI agents team up and tackle tasks together.
 
-## Installation
+The idea is simple: instead of one big model doing everything, each agent has its own role, and together they collaborate to get smarter, faster results.
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+⚙️ Installation
 
-First, if you haven't already, install uv:
+Make sure you have Python 3.10 – 3.13 installed.
+This project uses uv
+ for dependency management, which keeps setup smooth and lightweight.
+
+If you don’t have uv yet, install it:
 
 ```bash
 pip install uv
 ```
 
-Next, navigate to your project directory and install the dependencies:
+Move into the project folder and install dependencies:
 
-(Optional) Lock the dependencies and install them by using the CLI command:
 ```bash
 crewai install
 ```
-### Customizing
+That’s it — your environment is ready.
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+🛠️ Customization
 
-- Modify `src/multiagent/config/agents.yaml` to define your agents
-- Modify `src/multiagent/config/tasks.yaml` to define your tasks
-- Modify `src/multiagent/crew.py` to add your own logic, tools and specific args
-- Modify `src/multiagent/main.py` to add custom inputs for your agents and tasks
+Here’s how you can make it your own:
 
-## Running the Project
+Add your API key(s) inside a .env file (e.g., OPENAI_API_KEY or GOOGLE_API_KEY if you’re using Gemini).
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
-
+Define your agents in:
 ```bash
-$ crewai run
+src/multiagent/config/agents.yaml
+
 ```
+Define the tasks they should perform in:
+```bash
+src/multiagent/config/tasks.yaml
 
-This command initializes the multiAgent Crew, assembling the agents and assigning them tasks as defined in your configuration.
+```
+Adjust the main logic in:
+```bash
+src/multiagent/crew.py
+src/multiagent/main.py
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+```
+This is where you can plug in new roles, tools, or custom logic for your agents.
 
-## Understanding Your Crew
+▶️ Running the Crew
 
-The multiAgent Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+From the root of the project, just run:
+```bash
+crewai run
 
-## Support
+```
+By default, it will spin up your crew and (as an example) generate a report.md with research about LLMs.
 
-For support, questions, or feedback regarding the Multiagent Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+👥 How the Crew Works
 
-Let's create wonders together with the power and simplicity of crewAI.
+Each agent has its own role, goals, and tools.
+They collaborate on tasks (defined in config/tasks.yaml), and their behaviors are configured in config/agents.yaml.
+
+Think of it as your own little AI team:
+
+- one agent researches,
+
+- another analyzes,
+
+- another organizes results,
+
+- and together they produce something better than a single agent would.
+
+💬 Support
+If you’re curious about CrewAI or multi-agent setups, here are a few places worth checking out:
+
+ Visit
+- [documentation](https://docs.crewai.com)
+- [GitHub repository](https://github.com/joaomdmoura/crewai)
+- [Chat with docs](https://chatg.pt/DWjSBZn)
+
+✨ This is just the beginning — I’ll keep tweaking and experimenting to see how far I can push multi-agent collaboration.
